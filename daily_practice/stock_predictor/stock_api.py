@@ -186,7 +186,7 @@ def feature(ticker:str):
     try:
         df = yf_cleaned(ticker, "1y")
         closeprice = list(df["Close"])
-        df["lag1"] = create_lag(closeprice, 7)
+        df["lag1"] = create_lag(closeprice, 1)
         df["lag7"] = create_lag(closeprice, 30)
         df["rolling7"] = rolling_mean(closeprice, 7)
         df["rolling30"] = rolling_mean(closeprice, 30)
@@ -196,7 +196,7 @@ def feature(ticker:str):
         df['target'] = (df['Close'].shift() > df['Close']).astype(int)
         df = df.dropna()
 
-        return { "features": df.tail(5).to_dict(orient="re")}
+        return {"features": df.tail(5).to_dict(orient="re")}
 
     except Exception as e:
         raise HTTPException(status_code=500, detail= f"details not found {str(e)}")    
